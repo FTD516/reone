@@ -248,8 +248,9 @@ public:
     /**
      * The item's model, named by its class and model variation. A base item
      * whose models differ by gender also names the given gender letter
-     * between the two; without a letter, no gender is named. The name is
-     * cut to the length of a resource name.
+     * between the two; without a letter, no gender is named. Falls back to
+     * the base item's default model when that model does not exist. The name
+     * is cut to the length of a resource name.
      */
     std::string modelResRef(std::optional<char> genderLetter = std::nullopt) const;
 
@@ -650,6 +651,8 @@ private:
     /** The base item's body variation, read when the base item loads; 0 for the first. */
     int _baseBodyVariation {0};
     std::string _itemClass;
+    std::string _defaultModel;
+    std::string _defaultIcon;
 
     std::shared_ptr<graphics::Texture> _icon;
     uint32_t _equipableSlots {0};
